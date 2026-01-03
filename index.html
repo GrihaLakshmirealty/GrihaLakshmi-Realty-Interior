@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrihaLakshmi Realty & Interiors | Noida Sector 144 | Premium Real Estate</title>
+    <meta name="description" content="Luxury Real Estate and Interior Design in Noida. Based in Sector 144, near Oxygen Tower. ESTD 2015.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Table of Contents:
+           1. Root Variables
+           2. Reset & Base Styles
+           3. Keyframe Animations
+           4. Navigation (Desktop & Mobile)
+           5. Hero Section (Advanced Layers)
+           6. Stats & Trust Indicators
+           7. Services (Hover Effects)
+           8. Interior Design Showcase
+           9. The 4-Step Process
+           10. Testimonials (Glassmorphism)
+           11. Detailed Enquiry System
+           12. Interactive Footer
+           13. Responsive Media Queries
+        */
+
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #b9952c;
+            --secondary: #1a1a1a;
+            --bg-dark: #080808;
+            --card-bg: #121212;
+            --text-light: #ffffff;
+            --text-muted: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 2. Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: 12px; }
+
+        /* 3. Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* 4. Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .nav-container.scrolled {
+            background: rgba(8, 8, 8, 0.95);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-box img {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--primary);
+            padding: 5px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* 5. Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at top right, #1a1505, #080808);
+            overflow: hidden;
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            right: -10%;
+            width: 60%;
+            height: 100%;
+            background: url('https://i.postimg.cc/02jtTnqN/download-52.jpg') center/cover no-repeat;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, transparent);
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, transparent);
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .hero h2 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* 6. Stats Section */
+        .stats-strip {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        /* 7. Services Section */
+        .section-header {
+            text-align: center;
+            padding: 100px 40px 60px;
+        }
+
+        .section-header span {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-top: 15px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .service-link {
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 8. Interior Design Showcase */
+        .showcase {
+            padding: 100px 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 300px;
+            gap: 20px;
+            padding: 0 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .portfolio-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        /* 9. The Process */
+        .process-section {
+            background: #0a0a0a;
+            padding: 120px 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+            gap: 40px;
+        }
+
+        .process-step {
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--primary);
+            opacity: 0.3;
+            display: block;
+            margin-bottom: -20px;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* 10. Testimonials */
+        .testimonials {
+            padding: 120px 0;
+        }
+
+        .testimonial-slider {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .testi-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testi-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testi-user .avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #000;
+        }
+
+        /* 11. Enquiry Section */
+        .contact-section {
+            padding: 120px 0;
+            background: radial-gradient(circle at bottom left, #1a1505, #080808);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+            gap: 100px;
+        }
+
+        .contact-info h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-method {
+            margin-bottom: 40px;
+        }
+
+        .contact-method span {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contact-method p {
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .enquiry-form {
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .input-group input, 
+        .input-group select, 
+        .input-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 12px;
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus { border-color: var(--primary); }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover { background: var(--primary-dark); transform: scale(1.02); }
+
+        /* 12. Footer */
+        footer {
+            padding: 100px 40px 40px;
+            background: #050505;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            margin-top: 20px;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .footer-links li { margin-bottom: 15px; color: var(--text-muted); }
+        .footer-links li:hover { color: var(--primary); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* 13. Responsive */
+        @media (max-width: 1100px) {
+            .hero h2 { font-size: 3.5rem; }
+            .services-grid, .stats-grid, .testimonial-slider, .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-container { grid-template-columns: 1fr; gap: 60px; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .hero h2 { font-size: 2.8rem; }
+            .services-grid, .stats-grid, .testimonial-slider, .footer-grid, .process-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 { font-size: 2.5rem; }
+            .enquiry-form { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" style="position:fixed; top:-100px; left:50%; transform:translateX(-50%); background:var(--primary); color:#000; padding:15px 30px; border-radius:50px; z-index:2000; font-weight:800; transition:0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);">
+        SUCCESS: Application Received!
+    </div>
+
+    <nav class="nav-container" id="navbar">
+        <div class="nav-content">
+            <div class="logo-box">
+                <img src="https://i.postimg.cc/MTBPFpkm/Chat-GPT-Image-Aug-22-2025-08-58-49-PM.png" alt="GrihaLakshmi Logo">
+                <div class="logo-text">
+                    <h1>GrihaLakshmi</h1>
+                    <span>Realty & Interiors</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Showcase</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+            <a href="#enquiry" class="nav-cta">GET A QUOTE</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag">ESTABLISHED 2015 • NOIDA</span>
+            <h2>Designing the <br><span style="color:var(--primary)">Future of Living</span></h2>
+            <p>Boutique Real Estate solutions and Bespoke Interior Design at the heart of Noida Sector 144. We don't just find houses; we build legacies.</p>
+            <div style="display:flex; gap:20px;">
+                <a href="#enquiry" class="nav-cta" style="padding:18px 40px; font-size:1rem;">START YOUR PROJECT</a>
+                <a href="#portfolio" style="display:flex; align-items:center; gap:10px; font-weight:700;">
+                    VIEW PORTFOLIO <span style="color:var(--primary); font-size:1.5rem;">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-strip">
+        <div class="stats-grid">
+            <div class="stat-item reveal">
+                <span class="stat-number" data-target="850">0</span>
+                <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat-item reveal">
+                <span class="stat-number" data-target="1200">0</span>
+                <span class="stat-label">Cr+ Assets Managed</span>
+            </div>
+            <div class="stat-item reveal">
+                <span class="stat-number" data-target="150">0</span>
+                <span class="stat-label">Corporate Clients</span>
+            </div>
+            <div class="stat-item reveal">
+                <span class="stat-number" data-target="99">0</span>
+                <span class="stat-label">% Client Satisfaction</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header reveal">
+            <span>What We Do</span>
+            <h2>Our Excellence Areas</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <h3>Residential <br>Brokerage</h3>
+                <p>Exclusive listings in Sector 144, 150, and Noida Expressway with legally vetted documentation.</p>
+                <a href="#enquiry" class="service-link">Learn More →</a>
+            </div>
+            <div class="service-card reveal">
+                <h3>Luxury <br>Interiors</h3>
+                <p>Modular kitchens, smart lighting, and custom furniture crafted by master artisans.</p>
+                <a href="#enquiry" class="service-link">Learn More →</a>
+            </div>
+            <div class="service-card reveal">
+                <h3>Commercial <br>Leasing</h3>
+                <p>Strategic office placements near Oxygen Tower and major IT hubs in Noida.</p>
+                <a href="#enquiry" class="service-link">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase" id="portfolio">
+        <div class="section-header reveal">
+            <span>Visual Tour</span>
+            <h2>Recent Masterpieces</h2>
+        </div>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item large reveal">
+                <img src="https://i.postimg.cc/Zq5cyk8Z/Royal-Elegance-A-Stunning-Living-Room-Showcasing-Deep-Blue-Velvet-Sofas.jpg" alt="Luxury Villa">
+                <div class="portfolio-overlay">
+                    <h3>The Royal Villa</h3>
+                    <p>Interior Renovation | Sector 150</p>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://i.postimg.cc/jdfksrXF/Modern-Office-Interior-Design-Company-in-Dubai-Fit-Out.jpg" alt="Office Design">
+                <div class="portfolio-overlay">
+                    <h3>Oxygen Hub</h3>
+                    <p>Commercial Fit-out | Sector 144</p>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://i.postimg.cc/50jnDcyp/dinner-decor-home-design-houseplants.jpg" alt="Dining Room">
+                <div class="portfolio-overlay">
+                    <h3>Minimalist Chic</h3>
+                    <p>Modern Living | Noida Exp.</p>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://i.postimg.cc/1zGMGYDv/download-51.jpg" alt="Bedroom">
+                <div class="portfolio-overlay">
+                    <h3>Cozy Retreat</h3>
+                    <p>Residential | Sector 143</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section" id="process">
+        <div class="section-header reveal">
+            <span>Our Method</span>
+            <h2>Seamless Execution</h2>
+        </div>
+        <div class="process-grid">
+            <div class="process-step reveal">
+                <span class="step-number">01</span>
+                <h3>Consultation</h3>
+                <p>A deep dive into your vision, budget, and lifestyle requirements.</p>
+            </div>
+            <div class="process-step reveal">
+                <span class="step-number">02</span>
+                <h3>Concept</h3>
+                <p>3D visualizations and property shortlists curated for you.</p>
+            </div>
+            <div class="process-step reveal">
+                <span class="step-number">03</span>
+                <h3>Execution</h3>
+                <p>Strict timelines with daily updates and quality control checks.</p>
+            </div>
+            <div class="process-step reveal">
+                <span class="step-number">04</span>
+                <h3>Handover</h3>
+                <p>Moving you into your dream space with full documentation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="reviews">
+        <div class="section-header reveal">
+            <span>Testimonials</span>
+            <h2>Client Voices</h2>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testi-card reveal">
+                <p class="testi-text">"Finding a commercial space near Oxygen Tower was a breeze. Their local knowledge of Noida is unmatched."</p>
+                <div class="testi-user">
+                    <div class="avatar">AK</div>
+                    <div>
+                        <strong>Anil Kapoor</strong>
+                        <p style="font-size:0.7rem; color:var(--primary)">CEO, TechNodes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <p class="testi-text">"They turned my 3BHK into a luxury retreat. The custom furniture quality is better than top brands."</p>
+                <div class="testi-user">
+                    <div class="avatar">SM</div>
+                    <div>
+                        <strong>Sanya Malhotra</strong>
+                        <p style="font-size:0.7rem; color:var(--primary)">Home Owner</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <p class="testi-text">"Professional, transparent, and timely. Best real estate experience in NCR so far."</p>
+                <div class="testi-user">
+                    <div class="avatar">RK</div>
+                    <div>
+                        <strong>Rishi Kumar</strong>
+                        <p style="font-size:0.7rem; color:var(--primary)">Investor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="enquiry">
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h2>Let's build <br>something <br><span style="color:var(--primary)">Iconic.</span></h2>
+                <div class="contact-method">
+                    <span>Visit Our Studio</span>
+                    <p>SH 4, Sector 144, Near Oxygen Tower, Noida, UP</p>
+                </div>
+                <div class="contact-method">
+                    <span>Direct Line</span>
+                    <p>+91 79917 50985</p>
+                </div>
+                <div class="contact-method">
+                    <span>Official Mail</span>
+                    <p>grihalakshmi.interiors987@gmail.com</p>
+                </div>
+            </div>
+            <div class="enquiry-form reveal">
+                <form id="mainForm">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+91 00000 00000" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Service Required</label>
+                        <select>
+                            <option>Interior Design</option>
+                            <option>Real Estate Buying</option>
+                            <option>Commercial Leasing</option>
+                            <option>Full Turnkey Project</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="Briefly describe your dream project..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">SEND ENQUIRY</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo-box">
+                    <img src="https://i.postimg.cc/MTBPFpkm/Chat-GPT-Image-Aug-22-2025-08-58-49-PM.png" alt="Logo">
+                    <h1 style="font-size:1.2rem; color:var(--primary)">GrihaLakshmi</h1>
+                </div>
+                <p>Noida's premier agency for high-end real estate and visionary interiors. Luxury redefined since 2015.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Sitemap</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Showcase</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">RERA Disclosure</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2015-2026 GrihaLakshmi Realty & Interiors. All Rights Reserved. Crafted for Noida's Elite.
+        </div>
+    </footer>
+
+    <div id="toTop" style="position:fixed; bottom:30px; right:30px; width:50px; height:50px; background:var(--primary); color:#000; display:grid; place-items:center; border-radius:50%; cursor:pointer; opacity:0; transition:0.4s; z-index:1000; font-weight:800;">↑</div>
+
+    <script>
+        // 1. Scroll Effect for Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const toTop = document.getElementById('toTop');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+                toTop.style.opacity = "1";
+            } else {
+                nav.classList.remove('scrolled');
+                toTop.style.opacity = "0";
+            }
+        });
+
+        // 2. Back to Top Click
+        document.getElementById('toTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 3. Reveal on Scroll Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 4. Counter Animation
+        const countElements = document.querySelectorAll('.stat-number');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    let count = 0;
+                    const speed = target / 100;
+                    const updateCount = () => {
+                        if (count < target) {
+                            count += speed;
+                            entry.target.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            entry.target.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        countElements.forEach(el => countObserver.observe(el));
+
+        // 5. Form Submission & Toast
+        document.getElementById('mainForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.style.top = "20px";
+            setTimeout(() => {
+                toast.style.top = "-100px";
+            }, 3000);
+            e.target.reset();
+        });
+
+        // 6. Smooth scroll for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
